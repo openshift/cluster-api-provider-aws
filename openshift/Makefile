@@ -27,4 +27,5 @@ ocp-manifests: ## Builds openshift specific manifests
 		--self-image-ref registry.ci.openshift.org/openshift:aws-cluster-api-controllers \
 		--platform AWS \
 		--protect-cluster-resource awscluster \
+		--preserve-resource-requests \
 		--manifests-summary
