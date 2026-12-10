@@ -71,3 +71,14 @@ patches:
         name: bound-sa-token
         mountPath: /var/run/secrets/openshift/serviceaccount
         readOnly: true
+
+# Raise memory request for capa-controller-manager to match observed post-install/upgrade usage
+- target:
+    kind: Deployment
+    name: capa-controller-manager
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/resources
+      value:
+        requests:
+          memory: 120Mi
